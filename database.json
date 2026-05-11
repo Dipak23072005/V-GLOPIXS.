@@ -1,0 +1,41 @@
+{
+  "users": [],
+  "plans": [
+    {
+      "id": "plan_1_month",
+      "name": "1 Month",
+      "price": 79,
+      "durationDays": 30,
+      "devices": 1
+    },
+    {
+      "id": "plan_3_months",
+      "name": "3 Months",
+      "price": 299,
+      "durationDays": 90,
+      "devices": 2
+    },
+    {
+      "id": "plan_1_year",
+      "name": "1 Year",
+      "price": 799,
+      "durationDays": 365,
+      "devices": 4
+    }
+  ],
+  "titles": [
+    {
+      "id": "title_spotlight",
+      "title": "V GLOPIXS Spotlight",
+      "type": "movies",
+      "category": "blockbuster",
+      "description": "Featured OTT trailer slot",
+      "posterUrl": "company logo.png",
+      "trailerUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+      "videoUrl": "",
+      "isPremium": false
+    }
+  ],
+  "subscriptions": [],
+  "watchlist": []
+}

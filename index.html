@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>V GLOPIXS | Movies, Series, Romance, Kids</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="side-nav" id="sideNav">
+    <button class="logo-button" type="button" onclick="scrollHome()" aria-label="V GLOPIXS home">
+      <img src="company logo.png" alt="V GLOPIXS logo">
+    </button>
+
+    <nav class="nav-stack" aria-label="Main navigation">
+      <button class="nav-link active" type="button" onclick="scrollToRail('home', this)" aria-label="Home">
+        <span class="nav-icon home-icon"></span>
+        <span>Home</span>
+      </button>
+      <button class="nav-link" type="button" onclick="scrollToRail('movies', this)" aria-label="Movies">
+        <span class="nav-icon movie-icon"></span>
+        <span>Movies</span>
+      </button>
+      <button class="nav-link" type="button" onclick="scrollToRail('series', this)" aria-label="Series">
+        <span class="nav-icon series-icon"></span>
+        <span>Series</span>
+      </button>
+      <button class="nav-link" type="button" onclick="scrollToRail('romance', this)" aria-label="Romance">
+        <span class="nav-icon romance-icon"></span>
+        <span>Romance</span>
+      </button>
+      <button class="nav-link" type="button" onclick="scrollToRail('kids', this)" aria-label="Kids">
+        <span class="nav-icon kids-icon"></span>
+        <span>Kids</span>
+      </button>
+      <button class="nav-link" type="button" onclick="openProfile()" aria-label="My Space">
+        <span class="nav-icon space-icon"></span>
+        <span>My Space</span>
+      </button>
+    </nav>
+  </aside>
+
+  <main id="home" class="app-shell">
+    <header class="hero">
+      <video class="hero-video" autoplay muted loop playsinline poster="logo video 1 10 sec (1).mp4" aria-label="OTT app teaser">
+        <source src="logo video 1 10 sec (1).mp4" type="video/mp4">
+      </video>
+      <div class="teaser-ui" aria-hidden="true">
+        <span>Now Streaming</span>
+        <strong>Movies | Series | Romance | Kids</strong>
+        <div class="teaser-bars">
+          <i>  </i><i>  </i><i>  </i><i>  </i>
+        </div>
+      </div>
+      <div class="hero-shade"></div>
+      <div class="hero-copy">
+        <p class="meta">Entertainment beyond boundaries</p>
+        <div class="hero-logo-container">
+          <img src="company logo.png" alt="GLOPIXS Logo" class="hero-logo">
+        </div>
+        <p class="summary">A premium OTT streaming space for blockbuster movies, top series, romance streams, kids shows, trailers, and future movie uploads.</p>
+        <div class="hero-actions">
+          <button class="primary-btn" type="button" onclick="playTrailer('V GLOPIXS Spotlight')">Watch Now</button>
+          <button class="secondary-btn" type="button" onclick="addToWatchlist('V GLOPIXS Spotlight')">My List</button>
+        </div>
+      </div>
+      <div class="hero-search">
+        <input id="searchInput" type="search" placeholder="Search movies, series, romance, kids..." oninput="searchTitles()">
+      </div>
+    </header>
+
+    <section id="searchResults" class="rail hidden">
+      <div class="rail-heading">
+        <h2>Search Results</h2>
+        <span id="resultCount"></span>
+      </div>
+      <div class="poster-grid" id="searchGrid"></div>
+    </section>
+
+    <section id="movies" class="rail">
+      <div class="rail-heading">
+        <h2>Blockbuster Movies</h2>
+        <button type="button" onclick="filterBy('movies')">View All</button>
+      </div>
+      <div class="poster-row" id="moviesRow"></div>
+    </section>
+
+    <section id="series" class="rail">
+      <div class="rail-heading">
+        <h2>Top Series</h2>
+        <button type="button" onclick="filterBy('series')">View All</button>
+      </div>
+      <div class="poster-row" id="seriesRow"></div>
+    </section>
+
+    <section id="romance" class="rail">
+      <div class="rail-heading">
+        <h2>Romance Streams</h2>
+        <button type="button" onclick="filterBy('romance')">View All</button>
+      </div>
+      <div class="poster-row" id="romanceRow"></div>
+    </section>
+
+    <section id="kids" class="rail">
+      <div class="rail-heading">
+        <h2>Kids & Family</h2>
+        <button type="button" onclick="filterBy('kids')">View All</button>
+      </div>
+      <div class="poster-row" id="kidsRow"></div>
+    </section>
+
+    <section id="trending" class="rail">
+      <div class="rail-heading">
+        <h2>Trending Now</h2>
+        <button type="button" onclick="filterBy('all')">View All</button>
+      </div>
+      <div class="poster-row" id="trendingRow"></div>
+    </section>
+
+    <section class="rail">
+      <div class="rail-heading">
+        <h2>🎬 BIG ANNOUNCEMENT 🎬</h2>
+        <span></span>
+      </div>
+      <div class="🎬 BIG ANNOUNCEMENT 🎬">
+        <p> The wait is finally over!
+
+V GLOPIXS OTT Platform is officially launching on 23 August 2026.
+
+Get ready for:
+🔥 Blockbuster Movies
+🔥 Exclusive Web Series
+🔥 Original Content
+🔥 Premium Streaming Experience
+
+Entertainment Starts Here.
+
+#VGLOPIXS #OTTPlatform #Streaming #LaunchingSoon
+</p>
+      </div>
+    </section>
+  </main>
+
+  <aside id="profilePanel" class="side-panel hidden">
+    <div class="side-card">
+      <button class="close-btn" type="button" onclick="closeProfile()">x</button>
+      <div class="profile-head">
+        <div class="avatar-wrap" aria-hidden="true">
+          <div class="avatar-face">
+            <span class="avatar-eye left"></span>
+            <span class="avatar-eye right"></span>
+            <span class="avatar-smile"></span>
+          </div>
+        </div>
+        <div>
+          <p class="meta">My Space</p>
+          <h2 id="profileName">Guest</h2>
+          <p id="profileEmail">Login to manage your profile</p>
+        </div>
+      </div>
+
+      <div class="profile-status">
+        <span>Current Plan</span>
+        <strong id="profilePlan">Free</strong>
+      </div>
+
+      <div id="guestActions" class="profile-actions">
+        <button class="primary-btn full" type="button" onclick="openLogin()">Login / Continue</button>
+      </div>
+      <div id="memberActions" class="profile-actions hidden">
+        <button class="secondary-btn full" type="button" onclick="logout()">Logout</button>
+      </div>
+
+      <section class="space-plans" aria-label="Subscription plans">
+        <div class="rail-heading compact">
+          <h2>Subscription Plans</h2>
+        </div>
+        <div class="plans">
+          <article class="plan-card">
+            <h3>1 Month</h3>
+            <p class="price">Rs. 79<span>/month</span></p>
+            <ul>
+              <li>HD streaming</li>
+              <li>Movies, series, kids</li>
+              <li>1 device</li>
+            </ul>
+            <button type="button" onclick="subscribe('1 Month', 'Rs. 79')">Choose</button>
+          </article>
+          <article class="plan-card highlight">
+            <h3>3 Months</h3>
+            <p class="price">Rs. 249<span>/3 months</span></p>
+            <ul>
+              <li>Full HD streaming</li>
+              <li>Romance and trailers</li>
+              <li>2 devices</li>
+            </ul>
+            <button type="button" onclick="subscribe('3 Months', 'Rs. 249')">Choose</button>
+          </article>
+          <article class="plan-card">
+            <h3>1 Year</h3>
+            <p class="price">Rs. 799<span>/year</span></p>
+            <ul>
+              <li>4K premium</li>
+              <li>Ad-free streaming</li>
+              <li>4 devices</li>
+            </ul>
+            <button type="button" onclick="subscribe('1 Year', 'Rs. 799')">Choose</button>
+          </article>
+        </div>
+      </section>
+    </div>
+  </aside>
+
+  <div id="loginModal" class="modal hidden">
+    <form class="modal-card" onsubmit="login(event)">
+      <button class="close-btn" type="button" onclick="closeLogin()">x</button>
+      <h2>Login to GLOPIXS</h2>
+      <input id="nameInput" type="text" placeholder="Name">
+      <input id="emailInput" type="email" placeholder="Email" required>
+      <input id="passwordInput" type="password" placeholder="Password" required>
+      <button class="primary-btn full" type="submit">Continue</button>
+    </form>
+  </div>
+
+  <div id="playerModal" class="modal hidden">
+    <div class="player-card">
+      <button class="close-btn" type="button" onclick="closePlayer()">x</button>
+      <video id="videoFrame" class="movie-player" title="Trailer" controls autoplay playsinline></video>
+      <div class="video-details">
+        <div>
+          <span class="badge" id="videoType">Movie</span>
+          <h2 id="videoTitle">Title</h2>
+          <p id="videoDesc">Video information</p>
+        </div>
+        <div class="video-stats">
+          <button id="likeButton" class="like-btn" type="button" onclick="toggleLike()">
+            <span class="heart-icon">❤</span>
+            <span id="videoLikes">0 Likes</span>
+          </button>
+          <span id="videoViews">0 Views</span>
+          <span id="videoListStatus">Not in List</span>
+          <label>
+            Quality
+            <select id="qualitySelect" onchange="updatePlaybackSetting('Quality', this.value)">
+              <option>Auto</option>
+              <option>480p</option>
+              <option>720p HD</option>
+              <option>1080p Full HD</option>
+              <option>4K Ultra HD</option>
+            </select>
+          </label>
+          <label>
+            Subtitle
+            <select id="subtitleSelect" onchange="updatePlaybackSetting('Subtitle', this.value)">
+              <option>Off</option>
+              <option>English</option>
+              <option>Hindi</option>
+              <option>Marathi</option>
+            </select>
+          </label>
+          <button class="download-btn" type="button" onclick="downloadCurrentVideo()">Download</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <footer class="app-shell-footer">
+    <strong>V GLOPIXS</strong>
+    <span>
+        Lights. Camera. Streaming.
+
+        V GLOPIXS OTT
+        Launches 23 August 2026.
+    </span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
